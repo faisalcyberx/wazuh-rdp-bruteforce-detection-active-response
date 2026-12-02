@@ -115,7 +115,7 @@ On the Wazuh Manager:
 sudo cp /var/ossec/etc/rules/local_rules.xml /var/ossec/etc/rules/local_rules.xml.bak
 ~~~
 
-2. Merge the contents of the supplied XML file into the existing /var/ossec/etc/rules/local_rules.xml. Preserve existing rules and the file's group structure; do not paste a second root/group wrapper inside an existing group.
+2. Open the supplied XML file and copy only the two complete rule elements into the existing /var/ossec/etc/rules/local_rules.xml group. Do not copy the outer group wrapper into the existing group, create a nested duplicate group, or replace unrelated local rules.
 3. Validate the rules:
 
 ~~~bash
