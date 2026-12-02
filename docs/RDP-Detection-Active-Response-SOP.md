@@ -56,19 +56,32 @@ Capture screenshots only after each result has been verified.
 - [ ] Evidence that the temporary block is removed after the 60-second timeout.
 - [ ] TCP/3389 connectivity result after recovery.
 
-Suggested screenshot names:
+Evidence files currently uploaded to `screenshots/` (use these exact names):
 
-```text
-screenshots/
-  01-lab-architecture.png
-  02-windows-event-4625.png
-  03-wazuh-rule-100124.png
-  04-wazuh-rule-100125.png
-  05-active-response-configuration.png
-  06-firewall-block-validation.png
-  07-connectivity-during-block.png
-  08-automatic-recovery.png
-```
+| Screenshot | Evidence purpose |
+|---|---|
+| `01-lab-environment-verification.PNG` and `01-lab-environment-verification1.PNG` to `01-lab-environment-verification3.PNG` | Lab environment verification |
+| `02-lab-network-connectivity.PNG` | Lab network connectivity |
+| `03-windows-rdp-configuration.PNG` | Windows RDP configuration |
+| `04-windows-failed-logon-auditing.PNG` | Failed-logon auditing configuration |
+| `05-windows-rdp-test-account.PNG` | Dedicated RDP test account |
+| `06-wazuh-security-event-collection.PNG` | Wazuh event collection |
+| `07-kali-failed-rdp-authentication.PNG` | Controlled failed RDP authentication from Kali |
+| `08-windows-event-4625-verification.PNG` | Windows Security Event ID 4625 |
+| `09-wazuh-custom-rules-configuration.PNG` | Custom detection rule configuration |
+| `10-wazuh-rule-validation.PNG` | Wazuh rule validation |
+| `11-kali-repeated-rdp-failures.PNG` | Repeated authentication failures |
+| `12-windows-multiple-4625-events.PNG` | Multiple Windows failed-logon events |
+| `13-wazuh-individual-authentication-alert.PNG` | Individual authentication alert |
+| `14-wazuh-bruteforce-correlation-alert.PNG` | Repeated-failure correlation alert |
+| `15-wazuh-attacker-ip-identification.PNG` | Attacker source-IP identification |
+| `16-wazuh-active-response-configuration.PNG` | Active Response configuration |
+| `17-windows-netsh-executable.PNG` | Windows netsh executable reference |
+| `18-windows-active-response-firewall-block.PNG` | Windows Firewall block |
+| `19-kali-rdp-connection-blocked.PNG` | RDP connection test during block |
+| `20-windows-automatic-unblocking.PNG` | Automatic unblocking after timeout |
+| `21-kali-rdp-connectivity-restored.PNG` | Connectivity after recovery |
+
 
 Use only screenshots captured from the actual lab. Do not create or alter evidence to imply a test passed.
 
