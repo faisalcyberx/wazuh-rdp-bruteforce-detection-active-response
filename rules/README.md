@@ -25,7 +25,7 @@ Validate the observed alert and its rule.id, rule.frequency, and source-IP field
 ## Deployment
 
 1. Back up /var/ossec/etc/rules/local_rules.xml.
-2. Copy the contents of rdp_custom_rules.xml into the existing local_rules.xml file, preserving its existing root/group structure. Do not create a nested duplicate group or replace unrelated local rules.
+2. Open rdp_custom_rules.xml and copy only the two complete <rule>...</rule> blocks into the existing local_rules.xml group. Do not copy the outer <group> wrapper into the existing group, create a nested duplicate group, or replace unrelated local rules.
 3. Validate the manager rules:
 
 ~~~bash
