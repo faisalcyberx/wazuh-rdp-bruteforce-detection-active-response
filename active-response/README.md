@@ -14,7 +14,7 @@ The exact configuration excerpt captured in the lab is available in [ossec.conf.
 - Triggering rule: 100125
 - Execution location: local
 - Configured timeout: 60 seconds
-- Windows executable location shown in evidence: C:\\Program Files (x86)\\ossec-agent\\active-response\\bin\\netsh.exe
+- Windows executable location shown in evidence: C:\Program Files (x86)\ossec-agent\active-response\bin\netsh.exe
 
 The manager configuration screenshot shows the command registration and the active-response block. The Windows evidence shows the Wazuh firewall-block rule enabled for inbound and outbound directions.
 
