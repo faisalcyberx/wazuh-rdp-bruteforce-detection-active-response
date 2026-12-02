@@ -181,7 +181,7 @@ Wait for the configured 60-second timeout. Re-check the Windows firewall rule an
 
 ## 10. Evidence checklist and screenshot index
 
-Capture or retain screenshots only after verifying the corresponding result. The following original lab screenshots are uploaded to the repository:
+Capture or retain screenshots only after verifying the corresponding result. The following 24 original lab screenshots are uploaded to the repository:
 
 | Screenshot | Evidence |
 |---|---|
