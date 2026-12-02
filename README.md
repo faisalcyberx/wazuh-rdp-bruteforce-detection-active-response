@@ -8,11 +8,11 @@ A practical home-lab project demonstrating Windows RDP authentication monitoring
 
 An authorized Kali Linux test machine generates controlled failed RDP authentication attempts against a Windows 10 Pro endpoint. Windows Security Event ID **4625** records failed logons. The Wazuh agent forwards the events to the Wazuh Manager, where custom rules identify qualifying failures and correlate repeated attempts.
 
-When the configured correlation threshold is reached, Wazuh Active Response invokes the Windows `netsh.exe` mechanism to apply a temporary Windows Firewall block to the source IP. The configured response timeout is **60 seconds**.
+When the configured correlation threshold is reached, Wazuh Active Response invokes the Windows netsh.exe mechanism to apply a temporary Windows Firewall block to the source IP. The configured response timeout is **60 seconds**.
 
 ## Lab architecture
 
-```text
+~~~text
 Kali Linux (authorized test source: 192.168.56.102)
         |
         | RDP authentication attempts (TCP/3389)
@@ -36,7 +36,7 @@ Windows Firewall via netsh.exe
         |
         v
 Temporary source-IP block; configured 60-second timeout
-```
+~~~
 
 ## Lab environment
 
@@ -88,10 +88,14 @@ The following selected screenshots provide a quick visual walkthrough. Open the 
 
 ## Repository contents
 
-- [Execution SOP](docs/RDP-Detection-Active-Response-SOP.md) — lab workflow, validation points, evidence checklist, and troubleshooting.
-- [Detection rules notes](rules/README.md) — purpose and validation notes for Rules 100124 and 100125.
-- [Active Response notes](active-response/README.md) — Windows Firewall response and recovery validation.
-- [All screenshots](screenshots/) — 21 original lab evidence screenshots.
+| Path | Description |
+|---|---|
+| [Execution SOP](docs/RDP-Detection-Active-Response-SOP.md) | Step-by-step lab procedure, validation commands, evidence index, and troubleshooting |
+| [Custom rules XML](rules/rdp_custom_rules.xml) | Verified Rule 100124 and Rule 100125 definitions |
+| [Rules guide](rules/README.md) | Rule logic, deployment notes, and validation |
+| [Active Response configuration](active-response/ossec.conf.example) | Verified netsh command and 60-second response configuration excerpt |
+| [Active Response guide](active-response/README.md) | Deployment and firewall validation notes |
+| [All screenshots](screenshots/) | Original lab evidence screenshots |
 
 ## Key validation points
 
