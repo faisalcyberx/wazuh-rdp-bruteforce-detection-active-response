@@ -2,22 +2,22 @@
 
 A practical home-lab project demonstrating Windows RDP authentication monitoring, custom Wazuh detection rules, repeated-failure correlation, and automated source-IP blocking with Windows Firewall.
 
-## Lab overview
+> **Authorization:** Perform these tests only on systems you own or are explicitly authorized to assess.
 
-The authorized Kali Linux test machine generates controlled failed RDP authentication attempts against a Windows 10 Pro endpoint. Windows Security Event ID **4625** records failed logons. The Wazuh agent forwards the events to the Wazuh Manager, where custom rules identify and correlate authentication failures.
+## Project overview
+
+An authorized Kali Linux test machine generates controlled failed RDP authentication attempts against a Windows 10 Pro endpoint. Windows Security Event ID **4625** records failed logons. The Wazuh agent forwards the events to the Wazuh Manager, where custom rules identify qualifying failures and correlate repeated attempts.
 
 When the configured correlation threshold is reached, Wazuh Active Response invokes the Windows `netsh.exe` mechanism to apply a temporary Windows Firewall block to the source IP. The configured response timeout is **60 seconds**.
-
-> Perform these tests only on systems you own or are explicitly authorized to assess.
 
 ## Lab architecture
 
 ```text
-Kali Linux (authorized test source)
+Kali Linux (authorized test source: 192.168.56.102)
         |
         | RDP authentication attempts (TCP/3389)
         v
-Windows 10 Pro (RDP target)
+Windows 10 Pro (RDP target: 192.168.56.1)
         |
         | Windows Security Event ID 4625
         v
@@ -38,7 +38,7 @@ Windows Firewall via netsh.exe
 Temporary source-IP block; configured 60-second timeout
 ```
 
-## Environment
+## Lab environment
 
 | Component | Lab details |
 |---|---|
@@ -54,16 +54,44 @@ Temporary source-IP block; configured 60-second timeout
 | Initial detection | Custom Rule 100124 |
 | Repeated-failure correlation | Custom Rule 100125 |
 | Active Response | Windows Firewall using netsh.exe |
-| Response timeout | 60 seconds |
+| Configured timeout | 60 seconds |
 
 **Event interpretation:** Logon Type 10 represents RemoteInteractive authentication. Logon Type 3 represents Network authentication and may appear in RDP/NLA-related activity, but is not exclusive to RDP. Interpret event fields together rather than treating Type 3 alone as proof of an RDP logon.
 
+## Evidence gallery
+
+The following selected screenshots provide a quick visual walkthrough. Open the [screenshots folder](screenshots/) to view all 21 original lab evidence images.
+
+### 1. Lab environment and Windows event collection
+
+| Lab environment verification | Wazuh event collection |
+|---|---|
+| ![Lab environment verification](screenshots/01-lab-environment-verification.PNG) | ![Wazuh security event collection](screenshots/06-wazuh-security-event-collection.PNG) |
+
+### 2. Detection and brute-force correlation
+
+| Windows Event ID 4625 | Wazuh repeated-failure correlation |
+|---|---|
+| ![Windows Event ID 4625 verification](screenshots/08-windows-event-4625-verification.PNG) | ![Wazuh brute-force correlation alert](screenshots/14-wazuh-bruteforce-correlation-alert.PNG) |
+
+### 3. Active Response and firewall validation
+
+| Active Response configuration | Windows Firewall block |
+|---|---|
+| ![Wazuh Active Response configuration](screenshots/16-wazuh-active-response-configuration.PNG) | ![Windows Active Response firewall block](screenshots/18-windows-active-response-firewall-block.PNG) |
+
+### 4. Automatic recovery
+
+| Automatic unblocking | RDP connectivity restored |
+|---|---|
+| ![Windows automatic unblocking](screenshots/20-windows-automatic-unblocking.PNG) | ![Kali RDP connectivity restored](screenshots/21-kali-rdp-connectivity-restored.PNG) |
+
 ## Repository contents
 
-- [Execution SOP](docs/RDP-Detection-Active-Response-SOP.md) — workflow, validation points, and evidence checklist.
+- [Execution SOP](docs/RDP-Detection-Active-Response-SOP.md) — lab workflow, validation points, evidence checklist, and troubleshooting.
 - [Detection rules notes](rules/README.md) — purpose and validation notes for Rules 100124 and 100125.
 - [Active Response notes](active-response/README.md) — Windows Firewall response and recovery validation.
-- [Screenshots](screenshots/) — add verified lab evidence here.
+- [All screenshots](screenshots/) — 21 original lab evidence screenshots.
 
 ## Key validation points
 
@@ -72,7 +100,7 @@ Temporary source-IP block; configured 60-second timeout
 - Confirm repeated failures from the same source IP trigger Rule 100125.
 - Confirm the firewall block is associated with the expected source IP.
 - Confirm the firewall rule state and TCP/3389 behavior during the block.
-- Confirm the response is removed after the configured 60-second timeout.
+- Confirm the response is removed after the configured 60-second timeout and connectivity is restored.
 
 Only report blocking and automatic recovery as successful when the corresponding checks have passed and evidence has been captured.
 
