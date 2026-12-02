@@ -60,7 +60,7 @@ Temporary source-IP block; configured 60-second timeout
 
 ## Evidence gallery
 
-The following selected screenshots provide a quick visual walkthrough. Open the [screenshots folder](screenshots/) to view all 21 original lab evidence images.
+The following selected screenshots provide a quick visual walkthrough. Open the [screenshots folder](screenshots/) to view all 24 original lab evidence images.
 
 ### 1. Lab environment and Windows event collection
 
