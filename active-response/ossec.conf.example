@@ -1,0 +1,21 @@
+<!--
+  Verified lab configuration excerpt.
+  Merge these elements into the existing manager ossec.conf.
+  Do not add a second <ossec_config> root element if one already exists.
+-->
+
+<!-- Register the Windows netsh Active Response executable -->
+<command>
+  <name>netsh</name>
+  <executable>netsh.exe</executable>
+  <timeout_allowed>yes</timeout_allowed>
+</command>
+
+<!-- Run on the endpoint that generated the correlated alert -->
+<active-response>
+  <disabled>no</disabled>
+  <command>netsh</command>
+  <location>local</location>
+  <rules_id>100125</rules_id>
+  <timeout>60</timeout>
+</active-response>
